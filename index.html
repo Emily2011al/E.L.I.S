@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E.L.I.S. — Enhanced Logistics Intelligence System</title>
+<link rel="icon" href="assets/elis-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/elis.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" onclick="return false">
+    <img class="logo" src="assets/elis-logo.svg" alt="E.L.I.S. logo">
+    <div><b class="word">E.L.I.S</b><span>Enhanced Logistics Intelligence System</span></div>
+  </a>
+  <div class="spacer"></div>
+  <span class="tag demo" title="Camera, measuring, 3D model, estimates, STL/3MF export and the approval record are real. AI identification, missing-part detection, printer connection and print monitoring are simulated.">Local prototype</span>
+  <button class="btn ghost sm" id="btnNotify">Enable notifications</button>
+  <a class="btn ghost sm" href="export.html">Code (local copy)</a>
+</header>
+
+<div class="app">
+<nav id="nav" aria-label="E.L.I.S. steps">
+  <button data-view="scan" class="on"><span class="n">1</span>Scan</button>
+  <button data-view="analyze"><span class="n">2</span>Analyze</button>
+  <button data-view="measure"><span class="n">3</span>Measure</button>
+  <button data-view="design"><span class="n">4</span>Design</button>
+  <button data-view="material"><span class="n">5</span>Material &amp; cost</button>
+  <button data-view="approve"><span class="n">6</span>Approve</button>
+  <button data-view="print"><span class="n">7</span>Print</button>
+  <hr>
+  <button data-view="history"><span class="n">⟲</span>History</button>
+  <button data-view="review"><span class="n">★</span>Review &amp; ideas</button>
+</nav>
+
+<main>
+
+<!-- ============ 1 SCAN ============ -->
+<section class="view on" id="view-scan">
+  <h1>1 · <em>Scan</em></h1>
+  <p class="lead">Use an iPhone as the camera source to start. Later you can pick a higher-quality camera from the same list. Take pictures from several angles and keep a reference object (card, coin or ruler) in the frame.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Camera source</h2>
+      <div class="row">
+        <label>Camera <select id="camSel"><option value="">Default (rear camera / first available)</option></select></label>
+        <label>Resolution <select id="camRes"><option value="hd">Full HD (1080p)</option><option value="4k">Up to 4K (higher-quality camera)</option></select></label>
+      </div>
+      <div class="video-wrap"><video id="camVideo" playsinline muted></video><div class="reticle"></div><div class="vstatus" id="camStatus">Camera off</div></div>
+      <div class="row">
+        <button class="btn" id="camStart">Start camera</button>
+        <button class="btn or" id="camShot" disabled>Capture ◉</button>
+        <button class="btn ghost" id="camStop" disabled>Stop</button>
+      </div>
+      <div class="row">
+        <label class="btn pk" style="cursor:pointer">Upload pictures or videos from camera roll<input type="file" id="fileScan" accept="image/*,video/*" multiple hidden></label>
+        <button class="btn ghost" id="demoPhoto">Add demo photo</button>
+      </div>
+      <details>
+        <summary>How do I connect an iPhone?</summary>
+        <ol class="sm">
+          <li><b>Works today:</b> take the photos or a short video on the iPhone, send them to this computer (AirDrop, e-mail, OneDrive), then use <i>Upload</i>. A video is cut into 8 frames automatically.</li>
+          <li><b>Live on this computer:</b> install a "phone as webcam" app (for example Camo or Iriun). The iPhone then shows up in the <i>Camera</i> list above.</li>
+          <li><b>Live from the iPhone's own browser:</b> phone browsers only allow the camera on secure (https) pages, so this arrives with the real web page in the next phase.</li>
+        </ol>
+      </details>
+    </div>
+    <div class="panel">
+      <h2>Step-by-step scan guide <span class="tag" id="guideCount">0 / 8</span></h2>
+      <ol class="guide" id="guide"></ol>
+      <p class="mut sm">Click a step to choose it, then capture. Each capture or upload fills the next open step. When all eight are done you are notified.</p>
+    </div>
+  </div>
+  <div class="panel"><h2>Captures <span class="tag" id="capCount">0</span></h2><div class="thumbs" id="caps"></div></div>
+  <div class="grid2">
+    <div class="panel"><h2>Samples of good objects</h2>
+      <label class="btn pk sm" style="cursor:pointer">Add pictures<input type="file" id="fileGood" accept="image/*" multiple hidden></label>
+      <div class="thumbs" id="goods" style="margin-top:.6rem"></div></div>
+    <div class="panel"><h2>Samples of bad objects</h2>
+      <label class="btn pk sm" style="cursor:pointer">Add pictures<input type="file" id="fileBad" accept="image/*" multiple hidden></label>
+      <div class="thumbs" id="bads" style="margin-top:.6rem"></div></div>
+  </div>
+</section>
+
+<!-- ============ 2 ANALYZE ============ -->
+<section class="view" id="view-analyze">
+  <h1>2 · <em>Analyze</em></h1>
+  <div class="banner"><span class="tag demo">simulated</span> This step does <b>not</b> look at your pictures yet. It shows the stages the real AI analysis will go through; you choose the object type yourself. Everything else after it (measuring, 3D model, estimates) is real.</div>
+  <div class="grid2">
+    <div class="panel">
+      <h2>The broken foreign object</h2>
+      <div class="row">
+        <label>Object name <input type="text" id="oName" placeholder="e.g. Oven control knob"></label>
+        <label>Brand <input type="text" id="oBrand" placeholder="leave empty if unknown"></label>
+      </div>
+      <div class="row">
+        <label>Model <input type="text" id="oModel" placeholder="leave empty if unknown"></label>
+        <label>Intended function <input type="text" id="oFn" placeholder="what the part does"></label>
+      </div>
+      <label>Type of missing component (demo: you choose)
+        <select id="oCat"></select></label>
+      <div class="row"><button class="btn" id="runAnalysis">Run analysis</button><span class="mut sm" id="aiName"></span></div>
+    </div>
+    <div class="panel">
+      <h2>Analysis stages</h2>
+      <ul class="stages" id="aStages"></ul>
+      <div id="aResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 MEASURE ============ -->
+<section class="view" id="view-measure">
+  <h1>3 · <em>Measure</em></h1>
+  <p class="lead">Real measuring, no AI needed. Click the two ends of a reference object of known size to set the scale, then click the two ends of anything you want to measure, and send the result to a design parameter.</p>
+  <div class="grid2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+    <div class="panel">
+      <h2>Photo</h2>
+      <div class="thumbs" id="mThumbs" style="grid-template-columns:repeat(auto-fill,minmax(90px,1fr));margin-bottom:.7rem"></div>
+      <div class="mcanvas-wrap"><canvas id="mCanvas" width="10" height="10"></canvas></div>
+      <p class="mut sm" id="mHint">Add a photo in the Scan step (or use "Add demo photo") to start.</p>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>1 · Set the scale</h2>
+        <label>Reference object
+          <select id="mRef">
+            <option value="85.6">Credit / bank card, long edge (85.6 mm)</option>
+            <option value="53.98">Credit / bank card, short edge (53.98 mm)</option>
+            <option value="24.26">US quarter, diameter (24.26 mm)</option>
+            <option value="23.25">1 euro coin, diameter (23.25 mm)</option>
+            <option value="custom">Other (type the length)</option>
+          </select></label>
+        <label id="mCustomWrap" style="display:none">Length in mm <input type="number" id="mCustom" value="100" min="1" step="0.1"></label>
+        <div class="row"><button class="btn" id="mSetScale">Click 2 points on the reference</button></div>
+        <p class="sm" id="mScaleInfo">Scale not set for this photo.</p>
+      </div>
+      <div class="panel">
+        <h2>2 · Measure</h2>
+        <div class="row"><button class="btn or" id="mMeasure">Click 2 points to measure</button><button class="btn ghost sm" id="mClear">Clear lines</button></div>
+        <div id="mList"></div>
+        <p class="mut sm">Accuracy: keep the reference in the same plane as the feature, shoot straight on, and expect ±1–3 mm from a phone photo. Use calipers for anything that must fit tightly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 DESIGN ============ -->
+<section class="view" id="view-design">
+  <h1>4 · <em>Design</em></h1>
+  <p class="lead">Start from a pre-made model, then set its dimensions. The model, weak-point check, fit simulation and strength estimate update live.</p>
+  <div class="design-grid">
+    <div class="panel">
+      <h2>Replacement part</h2>
+      <label>Pre-made model <select id="dModel"></select></label>
+      <p class="mut sm" id="dDesc"></p>
+      <div class="seg" id="dVariant">
+        <button data-v="A" class="on">A · Exact</button><button data-v="B">B · Reinforced</button><button data-v="C">C · Portions</button>
+      </div>
+      <p class="mut sm" id="dVarNote"></p>
+      <div id="dParams"></div>
+      <label>Fit with the existing part <select id="dFit">
+        <option value="0.05">Press fit (0.05 mm clearance)</option>
+        <option value="0.2" selected>Normal slip fit (0.20 mm)</option>
+        <option value="0.35">Free-running (0.35 mm)</option></select></label>
+    </div>
+    <div class="panel">
+      <h2>Live 3D model <span class="tag demo">procedural model</span></h2>
+      <canvas class="cv3d" id="cv3d" aria-label="Interactive 3D model"></canvas>
+      <div class="row">
+        <label><input type="checkbox" id="vAuto" checked> Auto-rotate</label>
+        <label><input type="checkbox" id="vWire"> Wireframe</label>
+        <button class="btn ghost sm" id="vReset">Reset view</button>
+        <span class="mut sm">Drag to rotate · wheel to zoom</span>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="panel">
+      <h2>Checks</h2>
+      <div class="tiles" id="dTiles"></div>
+      <h3>Weak points</h3><ul class="list" id="dWeak"></ul>
+      <h3>Fit simulation</h3><div id="dFitTbl"></div>
+      <h3>Structural strength estimate</h3><div id="dStrength"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 MATERIAL ============ -->
+<section class="view" id="view-material">
+  <h1>5 · <em>Material &amp; cost</em></h1>
+  <p class="lead">E.L.I.S. suggests a filament and how to attach the new piece, from the part's load, temperature, sun and flexibility. Figures are estimates for planning, not quotes.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h2>How will the part be used?</h2>
+      <div class="row">
+        <label>Load <select id="mLoad"><option value="decor">Decorative / no load</option><option value="light" selected>Light load</option><option value="struct">Structural / carries weight</option></select></label>
+        <label>Temperature <select id="mTemp"><option value="lt50" selected>Below 50 °C</option><option value="mid">50–80 °C</option><option value="gt80">Above 80 °C</option></select></label>
+      </div>
+      <div class="row">
+        <label>Outdoors / sunlight <select id="mUV"><option value="no" selected>No</option><option value="yes">Yes</option></select></label>
+        <label>Must it flex? <select id="mFlex"><option value="no" selected>No, rigid</option><option value="yes">Yes, rubber-like</option></select></label>
+      </div>
+      <h3>Recommended filament <span class="mut sm">(click one to use it)</span></h3>
+      <div id="mRec"></div>
+      <label>Filament in use <select id="mChoose"></select></label>
+      <p class="mut sm" id="mNote"></p>
+    </div>
+    <div class="panel">
+      <h2>Print plan &amp; estimates</h2>
+      <div class="row">
+        <label>Infill <select id="mInfill"><option>15</option><option selected>25</option><option>40</option><option>60</option><option>100</option></select></label>
+        <label>Layer height <select id="mLayer"><option>0.12</option><option selected>0.2</option><option>0.28</option></select></label>
+      </div>
+      <div class="tiles" id="mTiles"></div>
+      <h3>How to attach it</h3><ul class="list" id="mAttach"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 APPROVE ============ -->
+<section class="view" id="view-approve">
+  <h1>6 · <em>Approve</em></h1>
+  <p class="lead">Nothing is manufactured until a person approves. Any change to the design or material after approval cancels the approval.</p>
+  <div class="grid2">
+    <div class="panel">
+      <h2>Review</h2>
+      <canvas class="cv3d small" id="cv3dB" aria-label="3D model for review"></canvas>
+      <div class="tiles" id="aTiles"></div>
+      <h3>Open concerns</h3><ul class="list" id="aWeak"></ul>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Decision <span class="status none" id="aStatus">Not decided</span></h2>
+        <label>Your name <input type="text" id="aName" placeholder="Approver name"></label>
+        <label style="margin-top:.6rem">Note (required to decline or ask for changes)<textarea id="aNote" placeholder="e.g. Make the wall thicker; use PETG"></textarea></label>
+        <div class="row">
+          <button class="btn" id="aApprove">✔ Approve</button>
+          <button class="btn or" id="aChange">✎ Request modification</button>
+          <button class="btn bad" id="aDecline">✖ Decline</button>
+        </div>
+      </div>
+      <div class="panel"><h2>Record</h2><div class="log" id="aLog"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 PRINT ============ -->
+<section class="view" id="view-print">
+  <h1>7 · <em>Print</em></h1>
+  <div class="lock" id="pLock">🔒 Printing is locked until the design is approved in step 6.</div>
+  <div id="pBody">
+    <div class="grid2">
+      <div class="panel">
+        <h2>Files for the printer</h2>
+        <p class="mut sm">STL and 3MF are real files generated from the model on screen (millimetres, Z up). Open them in any slicer.</p>
+        <div class="row"><button class="btn" id="pStl">Download STL</button><button class="btn or" id="p3mf">Download 3MF</button></div>
+        <h3>Automatic print settings</h3><div id="pSettings"></div>
+      </div>
+      <div class="panel">
+        <h2>Printer <span class="tag demo">simulated connection</span></h2>
+        <label>Compatible 3D printer <select id="pPrinter"></select></label>
+        <div class="row"><label>Add printer: name <input type="text" id="pnName" placeholder="Workshop Prusa"></label><label>Address <input type="text" id="pnAddr" placeholder="http://192.168.1.50"></label></div>
+        <div class="row"><button class="btn ghost sm" id="pAdd">Add to list</button></div>
+        <p class="mut sm">Real connections (OctoPrint, Klipper/Moonraker, Bambu) need the web-app phase. Here, "Start print" runs a time-lapse simulation so you can review the screens.</p>
+        <div class="row"><button class="btn" id="pStart">Start print (simulation)</button><button class="btn ghost" id="pFault" disabled>Simulate a fault</button><button class="btn ghost" id="pCancel" disabled>Cancel</button></div>
+        <div class="bar"><i id="pBar"></i></div>
+        <div id="pInfo" class="mut sm">Idle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section class="view" id="view-history">
+  <h1>History of <em>reconstructed objects</em></h1>
+  <p class="lead">Kept in this browser only (nothing is sent anywhere).</p>
+  <div class="row"><button class="btn" id="hSave">Save current job</button><button class="btn ghost" id="hClear">Clear history</button></div>
+  <div id="hList"></div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section class="view" id="view-review">
+  <h1>Review &amp; <em>improvement ideas</em></h1>
+  <p class="lead">What is real in this prototype, how it compares with similar tools, and what would make E.L.I.S. better. The comparison is from general knowledge, not a live look at each product today: check their current features before relying on it.</p>
+
+  <div class="panel"><h2>What is real, what is simulated</h2>
+  <table><tr><th>Area</th><th>Status</th><th>Notes</th></tr>
+    <tr><td>Camera, upload, video frames, scan guide</td><td><span class="tag real">real</span></td><td>Browser camera API; camera list lets you switch to a better camera.</td></tr>
+    <tr><td>Measuring from a photo</td><td><span class="tag real">real</span></td><td>Scale from a reference object; accuracy limited by the photo.</td></tr>
+    <tr><td>Pre-made models, live 3D, STL / 3MF export</td><td><span class="tag real">real</span></td><td>Five parametric models; meshes are closed and checked.</td></tr>
+    <tr><td>Weak points, fit, strength, mass, time, cost</td><td><span class="tag real">real</span> <span class="tag warn">estimate</span></td><td>Simple formulas with typical material values. Not engineering sign-off.</td></tr>
+    <tr><td>Approval, record, history</td><td><span class="tag real">real</span></td><td>Stored in this browser.</td></tr>
+    <tr><td>Identify brand / model / function, find the missing piece</td><td><span class="tag demo">simulated</span></td><td>Needs a vision model behind a server. The adapter slot is ready (<code>js/ai-adapter.js</code>).</td></tr>
+    <tr><td>Printer connection, print monitoring, fault detection</td><td><span class="tag demo">simulated</span></td><td>Needs a server or local bridge to the printer.</td></tr>
+  </table></div>
+
+  <div class="panel"><h2>Similar programs, and what to borrow</h2>
+  <table class="cmp">
+    <tr><td>Polycam, Scaniverse, Kiri Engine</td><td>Phone 3D scanning (photos, and LiDAR on iPhone Pro models). Borrow: guided capture with live coverage feedback, and depth data instead of photos alone.</td></tr>
+    <tr><td>Fusion, Onshape (parametric CAD)</td><td>Dimension-driven models you can edit later. Borrow: fit parameters to the scan, keep the parameter history so a part can be re-made.</td></tr>
+    <tr><td>PrusaSlicer, OrcaSlicer, Cura</td><td>Real slicing. Borrow: run a slicer's command line on a server for true print time and filament use, instead of estimating.</td></tr>
+    <tr><td>OctoPrint, Klipper / Moonraker, Bambu Lab</td><td>Printer control and status APIs. Borrow: one connector per printer type, with job status pushed back to E.L.I.S.</td></tr>
+    <tr><td>Obico and similar print monitors</td><td>Camera-based failure detection. Borrow: spaghetti / detachment detection with automatic pause and a notification.</td></tr>
+    <tr><td>Printables, Thingiverse, manufacturer spare-parts catalogs</td><td>Existing designs. Borrow: search for an existing spare before generating one.</td></tr>
+  </table></div>
+
+  <div class="panel"><h2>Suggested improvements</h2>
+  <ol>
+    <li><b>Depth, not just pictures.</b> A small iPhone companion app using LiDAR / Object Capture gives real scale and shape; photos alone can only guess scale.</li>
+    <li><b>Printed scale marker.</b> A card with a checker or ArUco pattern gives automatic scale and lens-distortion correction, replacing the manual two-click calibration.</li>
+    <li><b>Fit parameters from the scan.</b> Instead of free-form reconstruction, fit a gear / clip / knob to the scan and the good samples (for example copy a missing tooth from its neighbours).</li>
+    <li><b>Scan the break surface and the mating surfaces first.</b> Those two decide whether the new part fits and bonds.</li>
+    <li><b>Tolerance calibration coupons.</b> A tiny test print per printer and filament to learn the real clearance, stored and applied automatically.</li>
+    <li><b>Real slicer numbers and real stress analysis.</b> Server-side slicer for time and filament; simple finite-element analysis for a coloured stress map instead of closed-form formulas.</li>
+    <li><b>Automatic splitting.</b> Cut oversize or complex parts into portions with alignment keys or dovetails, and choose the print orientation for layer strength.</li>
+    <li><b>Stronger approvals.</b> Named approvers by role, e-mail or Teams approval requests, and a tamper-evident audit trail.</li>
+    <li><b>True cost.</b> Add machine time, power, labour and a failed-print allowance, and compare against buying a spare.</li>
+    <li><b>Safety gate.</b> Flag parts that could be safety-critical (brakes, pressure, electrical, lifting) and require an explicit engineering sign-off.</li>
+    <li><b>Camera privacy.</b> Keep images on your own server; never embed an AI key in the web page.</li>
+  </ol></div>
+
+  <div class="panel"><h2>Suggested next phase</h2>
+  <ol>
+    <li>Turn this prototype into the real web page (https, so the iPhone browser camera works).</li>
+    <li>Add a small server that calls a vision model through the adapter contract in <code>js/ai-adapter.js</code>.</li>
+    <li>Add one real printer connector (the one you own) and a real slicer.</li>
+  </ol></div>
+</section>
+
+</main>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/models.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/ai-adapter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
