@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#06131a">
 <link rel="stylesheet" href="css/elis.css">
 <link rel="stylesheet" href="css/gate.css">
+<link rel="stylesheet" href="css/sample.css">
 <script>try { if (sessionStorage.getItem('elis.user')) document.documentElement.classList.add('authed'); } catch (e) { /* sign-in screen will show */ }</script>
 </head>
 <body>
@@ -75,6 +76,7 @@
   <hr>
   <button data-view="history"><span class="n">⟲</span>History</button>
   <button data-view="review"><span class="n">★</span>Review &amp; ideas</button>
+  <button data-view="demo"><span class="n">🧪</span>Try the sample</button>
   <button data-view="deck"><span class="n">🎤</span>Presentation</button>
   <button data-view="admin" id="navAdmin" hidden><span class="n">🛠</span>Admin</button>
 </nav>
@@ -375,6 +377,13 @@
   </ol></div>
 </section>
 
+<!-- ============ GUIDED SAMPLE: THREE BROKEN PARTS ============ -->
+<section class="view" id="view-demo">
+  <h1>Try it: three broken parts</h1>
+  <p class="lead">Walk a broken part from the first photo to a finished print. Scan it, find out if it is good or bad, measure it against a ruler, choose a replacement design, see the material, colour and cost, approve it and send it to the printer.</p>
+  <div id="demoBody"></div>
+</section>
+
 <!-- ============ PRESENTATION ============ -->
 <section class="view" id="view-deck">
   <h1>Team presentation</h1>
@@ -426,6 +435,9 @@
 <script src="js/viewer.js"></script>
 <script src="js/ai-adapter.js"></script>
 <script src="js/app.js"></script>
+<script src="js/formulas.js"></script>
+<script src="js/sample-engine.js"></script>
+<script src="js/sample-ui.js"></script>
 <script src="js/auth-core.js"></script>
 <script src="js/users.js"></script>
 <script src="js/config.js"></script>

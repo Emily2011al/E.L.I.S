@@ -27,6 +27,10 @@ index.html          the app
 export.html         code page (view / copy files, download a local ZIP backup)
 build-export.py     regenerates export.html from the source files
 css/elis.css        colour scheme: turquoise, light orange, light pink, butter yellow
+css/sample.css      guided sample styles
+js/formulas.js      the predetermined formulas (material by area, colour, cost): change numbers here
+js/sample-engine.js the three lego-like parts, the generated photos, the image maths and the 7 pipeline stages (ELIS.pipeline.impl)
+js/sample-ui.js     the guided sample screens (Try the sample)
 presentation.html   the team slide deck (opened from the Presentation module)
 css/gate.css        sign-in screen
 js/auth-core.js     sign-in core: salted, stretched SHA-256 (no plain passwords anywhere)

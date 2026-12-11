@@ -4,7 +4,7 @@ Run:  python build-export.py"""
 import json, pathlib
 
 root = pathlib.Path(__file__).parent
-files = ['index.html', 'presentation.html', 'css/elis.css', 'css/gate.css', 'js/util.js', 'js/models.js', 'js/viewer.js', 'js/ai-adapter.js', 'js/app.js',
+files = ['index.html', 'presentation.html', 'css/elis.css', 'css/gate.css', 'css/sample.css', 'js/formulas.js', 'js/sample-engine.js', 'js/sample-ui.js', 'js/util.js', 'js/models.js', 'js/viewer.js', 'js/ai-adapter.js', 'js/app.js',
          'js/auth-core.js', 'js/users.js', 'js/config.js', 'js/admin.js', 'js/gate.js',
          'assets/elis-logo.svg', 'README.md', '.gitignore', 'build-export.py']
 data = [{'name': f, 'text': (root / f).read_text(encoding='utf-8')} for f in files]
