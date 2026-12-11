@@ -77,7 +77,7 @@
       polys.sort((p, q) => q.z - p.z);
       ctx.lineJoin = 'round';
       for (const p of polys) {
-        const [r, g, b] = hex(COLORS[p.g % COLORS.length]);
+        const pal = this.palette || COLORS, [r, g, b] = hex(pal[p.g % pal.length]);
         const col = `rgb(${Math.round(r * p.s)},${Math.round(g * p.s)},${Math.round(b * p.s)})`;
         ctx.beginPath(); ctx.moveTo(p.a[0], p.a[1]); ctx.lineTo(p.b[0], p.b[1]); ctx.lineTo(p.d[0], p.d[1]); ctx.closePath();
         if (this.wire) { ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 0.6; ctx.stroke(); ctx.fillStyle = 'rgba(8,24,32,0.8)'; ctx.fill(); ctx.stroke(); }
