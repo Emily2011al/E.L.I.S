@@ -1,0 +1,73 @@
+/* E.L.I.S. sign-in screen: turquoise, light orange, light pink, butter yellow */
+html:not(.authed) body > header.top, html:not(.authed) body > .app { display: none; }
+html.authed #gate { display: none; }
+html:not(.authed) body { overflow: hidden; }
+
+#gate {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1rem; overflow: auto;
+  background: #06131a; color: var(--tx);
+}
+.gate-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.gate-bg::after { /* futuristic grid */
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(64, 224, 208, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(64, 224, 208, .07) 1px, transparent 1px);
+  background-size: 46px 46px; mask-image: radial-gradient(ellipse at 50% 50%, #000 20%, transparent 75%);
+}
+.blob { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .5; animation: drift 18s ease-in-out infinite alternate; }
+.blob.b1 { background: #40E0D0; left: -12vmax; top: -14vmax; }
+.blob.b2 { background: #FFC1D6; right: -14vmax; top: 10vmax; animation-delay: -6s; opacity: .38; }
+.blob.b3 { background: #FFB27A; left: 18vmax; bottom: -22vmax; animation-delay: -11s; opacity: .32; }
+.blob.b4 { background: #FFF1A6; right: 8vmax; bottom: -26vmax; width: 34vmax; height: 34vmax; animation-delay: -3s; opacity: .25; }
+@keyframes drift { to { transform: translate(5vmax, 4vmax) scale(1.12); } }
+
+.fw { position: absolute; padding: .35rem .9rem; border-radius: 99px; font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+  border: 1px solid currentColor; background: rgba(6, 19, 26, .55); backdrop-filter: blur(4px);
+  left: var(--x); top: var(--y); font-size: var(--s); color: var(--c); opacity: .85; animation: bob var(--d) ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(-12px) rotate(-3deg); } to { transform: translateY(14px) rotate(3deg); } }
+
+.gate-card {
+  position: relative; width: min(560px, 100%); text-align: center; padding: 1.8rem 1.6rem 1.4rem; margin: auto;
+  background: rgba(10, 32, 41, .72); backdrop-filter: blur(14px); border: 1px solid rgba(64, 224, 208, .4); border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .04) inset, 0 20px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(64, 224, 208, .18);
+  animation: pop .6s cubic-bezier(.2, 1.2, .3, 1);
+}
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+.gate-logo { width: 84px; height: 84px; filter: drop-shadow(0 0 16px rgba(64, 224, 208, .7)); animation: spin-in 1s ease-out; }
+@keyframes spin-in { from { transform: rotate(-120deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.gate-word { font-size: clamp(2rem, 8vw, 3rem); letter-spacing: .34em; margin: .3rem 0 0 .34em; font-weight: 800;
+  background: linear-gradient(90deg, #40E0D0, #FFF1A6 45%, #FFC1D6 75%, #FFB27A); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
+@keyframes shine { to { background-position: 200% 0; } }
+.gate-sub { margin: .1rem 0 .9rem; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--mut); }
+.gate-cheer { display: inline-block; margin: 0 0 1rem; padding: .35rem 1rem; border-radius: 99px; font-weight: 700; color: #04201d; background: linear-gradient(135deg, #FFF1A6, #FFC1D6); min-height: 2.1rem; transition: opacity .35s; }
+.gate-cheer.out { opacity: 0; }
+#gateTitle { font-size: 1.45rem; margin: 0 0 .2rem; color: var(--tx); text-transform: none; letter-spacing: 0; }
+.gate-card p.ask { margin: 0 0 1rem; color: var(--mut); }
+.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 0 0 1rem; }
+.who button {
+  display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; border-radius: 16px; cursor: pointer; font: inherit; font-weight: 700; font-size: 1.05rem; text-align: left;
+  color: var(--tx); background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .14); transition: transform .15s, border-color .15s, background .15s;
+}
+.who button:hover { transform: translateY(-3px) scale(1.02); border-color: var(--c); }
+.who button[aria-checked="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); box-shadow: 0 0 24px color-mix(in srgb, var(--c) 45%, transparent); }
+.who .ini { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--c); color: #06131a; font-weight: 800; flex: none; }
+#gateForm { text-align: left; margin-top: .2rem; animation: pop .35s ease; }
+#gateForm label { margin: 0 0 .7rem; font-size: .85rem; }
+#gateForm .pw { position: relative; }
+#gateForm .pw input { padding-right: 4.6rem; }
+#gShow { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+#gateForm input { font-size: 1rem; padding: .65rem .8rem; }
+.gate-go { width: 100%; justify-content: center; font-size: 1.1rem; padding: .8rem; }
+#gErr { min-height: 1.4rem; margin: .6rem 0 0; color: var(--bad); font-weight: 600; text-align: center; }
+.gate-foot { margin: 1rem 0 0; font-size: .8rem; color: var(--mut); }
+#gWelcome { display: none; padding: 1rem 0; }
+#gWelcome h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); margin: .3rem 0; text-transform: none; letter-spacing: 0; background: linear-gradient(90deg, #40E0D0, #FFF1A6, #FFC1D6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.is-in #gWelcome { display: block; } .is-in .gate-pick { display: none; }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.who-chip { font-weight: 600; }
+@media (max-width: 420px) { .who { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .blob, .fw, .gate-word, .gate-logo, .gate-card { animation: none !important; } }
+
+[hidden] { display: none !important; }
+.tablewrap { overflow-x: auto; margin: .4rem 0; }
+.tablewrap input { min-width: 9rem; }
+#adminBody .panel { margin-bottom: 1rem; }
