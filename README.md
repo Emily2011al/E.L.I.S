@@ -27,6 +27,7 @@ index.html          the app
 export.html         code page (view / copy files, download a local ZIP backup)
 build-export.py     regenerates export.html from the source files
 css/elis.css        colour scheme: turquoise, light orange, light pink, butter yellow
+presentation.html   the team slide deck (opened from the Presentation module)
 css/gate.css        sign-in screen
 js/auth-core.js     sign-in core: salted, stretched SHA-256 (no plain passwords anywhere)
 js/users.js         the sign-in hashes (generated; edited through the Admin page)

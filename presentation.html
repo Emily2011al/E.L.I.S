@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06131a">
+<title>E.L.I.S. — Team presentation</title>
+<link rel="icon" href="assets/elis-logo.svg" type="image/svg+xml">
+<script>try { if (!sessionStorage.getItem('elis.user')) location.replace('index.html'); } catch (e) { location.replace('index.html'); }</script>
+<style>
+:root { --tq:#40E0D0; --or:#FFB27A; --pk:#FFC1D6; --by:#FFF1A6; --bg:#06131a; --tx:#e9fbf8; --mut:#9bbdb8; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #020a0e; color: var(--tx); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; overflow: hidden; }
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; gap: .5rem; align-items: center; padding: .45rem .7rem; background: rgba(2, 10, 14, .85); backdrop-filter: blur(6px); }
+.bar a, .bar button { font: inherit; font-size: .85rem; color: var(--tx); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: .35rem .7rem; cursor: pointer; text-decoration: none; }
+.bar a:hover, .bar button:hover { border-color: var(--tq); }
+.bar .sp { flex: 1; } .bar .cnt { color: var(--mut); font-size: .85rem; min-width: 4.5rem; text-align: center; }
+.stage-wrap { position: fixed; inset: 0; display: grid; place-items: center; padding-top: 2.6rem; }
+.stage { position: relative; width: var(--w); height: calc(var(--w) * 9 / 16); overflow: hidden; border-radius: calc(var(--u) * .8); box-shadow: 0 0 0 1px rgba(64,224,208,.25), 0 20px 80px rgba(0,0,0,.6);
+  background: radial-gradient(ellipse at 85% 10%, rgba(64,224,208,.35), transparent 55%), radial-gradient(ellipse at 10% 95%, rgba(255,193,214,.22), transparent 50%), linear-gradient(135deg, #0a2230, #06131a 60%); font-size: calc(var(--u) * 1.6); }
+.slide { position: absolute; inset: 0; padding: calc(var(--u) * 4) calc(var(--u) * 5.5) calc(var(--u) * 3.5); display: none; flex-direction: column; animation: in .45s ease; }
+.slide.on { display: flex; }
+@keyframes in { from { opacity: 0; transform: translateX(calc(var(--u) * 2)); } to { opacity: 1; transform: none; } }
+.kick { font-size: .62em; letter-spacing: .22em; text-transform: uppercase; color: var(--tq); font-weight: 700; margin: 0 0 .5em; }
+h1, h2 { margin: 0; line-height: 1.1; font-weight: 800; }
+h2 { font-size: 2.1em; letter-spacing: .01em; }
+h2 span, h1 span { background: linear-gradient(90deg, var(--tq), var(--by) 55%, var(--pk)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { color: var(--mut); font-size: .8em; margin: .5em 0 0; max-width: 46em; }
+.rule { width: 4em; height: .22em; background: linear-gradient(90deg, var(--tq), var(--or)); border-radius: 9em; margin: .7em 0 1em; }
+.grid { display: grid; gap: calc(var(--u) * 1.1); flex: 1; min-height: 0; }
+.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } .g5 { grid-template-columns: repeat(5, 1fr); }
+.card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: calc(var(--u) * 1); padding: calc(var(--u) * 1.4); min-width: 0; }
+.card h3 { margin: 0 0 .45em; font-size: .72em; letter-spacing: .14em; text-transform: uppercase; }
+.card p, .card li { margin: 0; font-size: .78em; line-height: 1.4; color: #d6efeb; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: .3em; }
+.tq h3 { color: var(--tq); } .tq { border-color: rgba(64,224,208,.5); background: rgba(64,224,208,.09); }
+.or h3 { color: var(--or); } .or { border-color: rgba(255,178,122,.55); background: rgba(255,178,122,.10); }
+.pk h3 { color: var(--pk); } .pk { border-color: rgba(255,193,214,.5); background: rgba(255,193,214,.09); }
+.by h3 { color: var(--by); } .by { border-color: rgba(255,241,166,.5); background: rgba(255,241,166,.08); }
+.note { margin: calc(var(--u) * 1.2) 0 0; font-size: .74em; color: #d6efeb; }
+.note b { color: var(--by); }
+.warn { margin: calc(var(--u) * 1) 0 0; font-size: .62em; color: var(--mut); border-left: .25em solid var(--or); padding-left: .8em; }
+.title-slide { justify-content: center; align-items: flex-start; }
+.title-slide img { width: 7em; filter: drop-shadow(0 0 1em rgba(64,224,208,.7)); }
+.title-slide h1 { font-size: 5.4em; letter-spacing: .2em; margin: .1em 0 0; }
+.title-slide .sub { font-size: 1em; }
+.chips { display: flex; gap: .6em; flex-wrap: wrap; margin-top: 1.4em; }
+.chip { font-size: .7em; font-weight: 700; padding: .35em .9em; border-radius: 9em; border: 1px solid currentColor; }
+.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2); align-items: center; flex: 1; }
+.person { text-align: center; }
+.avatar { width: 2.9em; height: 2.9em; border-radius: 50%; margin: 0 auto .3em; display: grid; place-items: center; font-size: 2.6em; font-weight: 800; color: #06131a; box-shadow: 0 0 2em color-mix(in srgb, var(--c) 45%, transparent); background: var(--c); }
+.person b { display: block; font-size: 1.15em; } .person small { color: var(--mut); font-size: .7em; }
+.art { display: grid; place-items: center; background: rgba(255,255,255,.05); border: 1px dashed rgba(255,255,255,.22); border-radius: calc(var(--u) * 1); text-align: center; padding: .6em; color: var(--mut); font-size: .6em; }
+.art svg { width: 70%; height: auto; max-height: 70%; } .art b { display: block; color: var(--tx); font-size: 1.2em; margin-top: .3em; }
+.q { font-size: 1.15em; line-height: 1.35; margin: 0 0 1em; max-width: 21em; }
+.flow { display: grid; grid-template-columns: repeat(8, 1fr); gap: calc(var(--u) * .6); margin: 1em 0 1.6em; font-size: 1.15em; position: relative; }
+.flow::before { content: ""; position: absolute; left: 6%; right: 6%; top: 1.45em; height: 2px; background: rgba(64,224,208,.4); }
+.step { text-align: center; position: relative; }
+.dot { width: 2.9em; height: 2.9em; border-radius: 50%; display: grid; place-items: center; margin: 0 auto .5em; font-weight: 800; font-size: .9em; color: #06131a; background: var(--tq); box-shadow: 0 0 0 .3em #06131a; }
+.step.h .dot { background: var(--or); }
+.step b { display: block; font-size: .68em; letter-spacing: .1em; } .step small { display: block; color: var(--mut); font-size: .58em; line-height: 1.25; margin-top: .2em; }
+.hist { display: grid; gap: calc(var(--u) * .85); flex: 1; align-content: start; }
+.row5 { display: grid; grid-template-columns: 3.4em 8em 1fr; align-items: center; gap: .9em; padding: .55em .9em; border-radius: calc(var(--u) * 1); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.row5 .n { width: 2.4em; height: 2.4em; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #06131a; background: var(--tq); font-size: .85em; }
+.row5 b { letter-spacing: .12em; font-size: .72em; color: var(--by); } .row5 span { font-size: .76em; color: #d6efeb; }
+.photo { flex: 1; min-height: 0; border-radius: calc(var(--u) * 1.6); overflow: hidden; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; background: rgba(255,255,255,.05); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.dots { position: absolute; bottom: calc(var(--u) * 1.1); left: 0; right: 0; display: flex; justify-content: center; gap: .5em; z-index: 3; }
+.dots i { width: .6em; height: .6em; border-radius: 50%; background: rgba(255,255,255,.25); cursor: pointer; } .dots i.on { background: var(--tq); transform: scale(1.3); }
+.prog { position: absolute; left: 0; top: 0; height: .35em; background: linear-gradient(90deg, var(--tq), var(--pk)); z-index: 3; transition: width .3s; }
+.nav { position: absolute; top: 0; bottom: 0; width: 8%; z-index: 2; cursor: pointer; background: none; border: 0; color: transparent; font-size: 2em; }
+.nav:hover { color: var(--tq); background: linear-gradient(90deg, rgba(64,224,208,.12), transparent); } .nav.n { right: 0; } .nav.n:hover { background: linear-gradient(270deg, rgba(64,224,208,.12), transparent); } .nav.p { left: 0; }
+@media print {
+  html, body { overflow: visible; height: auto; background: #fff; } .bar, .nav, .dots, .prog { display: none !important; }
+  .stage-wrap { position: static; padding: 0; display: block; } .stage { width: 100% !important; height: auto !important; box-shadow: none; border-radius: 0; background: #06131a; --u: 9px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { display: flex !important; position: relative; height: 1080px; page-break-after: always; animation: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .slide { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="index.html">← Back to E.L.I.S.</a>
+  <span class="sp"></span>
+  <span class="cnt" id="cnt" aria-live="polite">1 / 11</span>
+  <button id="bPrev" aria-label="Previous slide">◀</button>
+  <button id="bNext" aria-label="Next slide">▶</button>
+  <button id="bFull">⛶ Full screen</button>
+  <button id="bPrint" title="Choose 'Save as PDF' as the printer">🖨 PDF / Print</button>
+</div>
+
+<div class="stage-wrap">
+ <div class="stage" id="stage" tabindex="0" aria-label="Slides. Use the left and right arrow keys.">
+  <div class="prog" id="prog"></div>
+  <button class="nav p" id="navP" aria-label="Previous slide">◀</button><button class="nav n" id="navN" aria-label="Next slide">▶</button>
+
+  <!-- 1 · Title -->
+  <section class="slide title-slide on" aria-label="Title">
+    <img src="assets/elis-logo.svg" alt="">
+    <h1><span>E.L.I.S.</span></h1>
+    <p class="sub">A phone-first repair assistant concept that connects image analysis, design review and local 3D printing.</p>
+    <div class="chips"><span class="chip" style="color:var(--tq)">Image analysis</span><span class="chip" style="color:var(--or)">Design review</span><span class="chip" style="color:var(--pk)">Local 3D printing</span><span class="chip" style="color:var(--by)">Student team project</span></div>
+  </section>
+
+  <!-- 2 · Team -->
+  <section class="slide" aria-label="Our team">
+    <p class="kick">The people</p><h2>Our <span>team</span></h2><div class="rule"></div>
+    <div class="team">
+      <div class="person"><div class="avatar" style="--c:#40E0D0">E</div><b>01 · Emily</b></div>
+      <div class="person"><div class="avatar" style="--c:#FFB27A">L</div><b>02 · Luke</b></div>
+      <div class="person"><div class="avatar" style="--c:#FFC1D6">I</div><b>03 · Isabella</b></div>
+      <div class="person"><div class="avatar" style="--c:#FFF1A6">S</div><b>04 · Shamile</b></div>
+    </div>
+  </section>
+
+  <!-- 3 · Problem to solve -->
+  <section class="slide" aria-label="Problem to solve">
+    <p class="kick">01 · The problem</p><h2>Problem <span>to solve</span></h2><div class="rule"></div>
+    <div class="grid g2" style="grid-template-columns: 1.05fr .95fr">
+      <div style="align-self:center">
+        <p class="q">How can robots help manufacture products in places that are difficult or dangerous for people to work in?</p>
+        <p class="q">How can artificial intelligence improve the efficiency and quality of manufacturing processes?</p>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr">
+        <div class="art" style="grid-column:1/3"><div><svg viewBox="0 0 200 90" fill="none" stroke="#40E0D0" stroke-width="3" stroke-linecap="round"><path d="M20 80h60M50 80V55l35-25 30 8M115 38l25 20M140 58l20-30"/><circle cx="50" cy="55" r="6"/><circle cx="85" cy="30" r="6"/><circle cx="115" cy="38" r="5"/></svg><b>Robots in factories</b></div></div>
+        <div class="art"><div><svg viewBox="0 0 120 80" fill="none" stroke="#FFB27A" stroke-width="3" stroke-linecap="round"><path d="M20 35h70l8-10M30 35v30M45 35v30M75 35v30M90 35v30M18 35l-8 8"/></svg><b>Walking robots</b></div></div>
+        <div class="art"><div><svg viewBox="0 0 120 80" fill="none" stroke="#FFC1D6" stroke-width="3" stroke-linecap="round"><rect x="20" y="30" width="80" height="24" rx="5"/><circle cx="32" cy="62" r="8"/><circle cx="88" cy="62" r="8"/></svg><b>Wheeled platforms</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Goal / solution -->
+  <section class="slide" aria-label="Our goal and solution">
+    <p class="kick">02 · The goal</p><h2>Our goal <span>/ solution</span></h2><div class="rule"></div>
+    <p class="sub" style="max-width:none;font-size:.86em;color:#d6efeb;margin:0 0 .9em">Our ultimate goal is to develop a system that could help people repair essential items in remote locations, disaster-stricken areas, and other environments where replacement parts may not be readily available.</p>
+    <div class="grid g5">
+      <div class="card tq"><h3>1 · Moves</h3><p>Designed to operate on rough or uneven terrain.</p></div>
+      <div class="card or"><h3>2 · Looks</h3><p>A camera to scan broken materials or objects and analyze the damage.</p></div>
+      <div class="card pk"><h3>3 · Identifies</h3><p>Identify damaged objects and help recreate the parts needed to repair them.</p></div>
+      <div class="card by"><h3>4 · Designs</h3><p>Information is transferred to a software program that can generate or customize a digital model of the replacement part.</p></div>
+      <div class="card tq"><h3>5 · Makes</h3><p>The 3D printer then manufactures the replacement component.</p></div>
+    </div>
+  </section>
+
+  <!-- 5 · Meet E.L.I.S. -->
+  <section class="slide" aria-label="Meet E.L.I.S.">
+    <p class="kick">03 · Proposed solution</p><h2>Meet <span>E.L.I.S.</span></h2>
+    <p class="sub" style="margin-bottom:1em">E.L.I.S. is a phone-first repair assistant concept that connects image analysis, design review, and local 3D printing.</p>
+    <div class="grid g2" style="grid-template-rows:1fr 1fr">
+      <div class="card tq"><h3>What the robot does</h3><p>Takes a clear photo of a broken, non-critical object using an iPhone.</p></div>
+      <div class="card or"><h3>What the system does</h3><p>Enables an AI-assisted review, suggests possible materials, estimates geometry, and prepares a design for review.</p></div>
+      <div class="card by"><h3>What the user receives</h3><p>A damage summary, confidence notes, suggested next steps, and a proposed replacement-part design.</p></div>
+      <div class="card pk"><h3>What happens next</h3><p>A person checks the design, then exports an approved file to a computer and a compatible 3D printer.</p></div>
+    </div>
+    <p class="warn"><b style="color:var(--or)">Important:</b> currently, E.L.I.S. is a proposed system and simulator concept — not a validated automatic repair tool yet.</p>
+  </section>
+
+  <!-- 6 · How the idea developed -->
+  <section class="slide" aria-label="How the idea developed">
+    <p class="kick">04 · Design thinking process</p><h2>How the idea <span>developed</span></h2><div class="rule"></div>
+    <div class="hist">
+      <div class="row5"><div class="n">1</div><b>BRAINSTORM</b><span>Start with the need for repairs in remote or disaster settings.</span></div>
+      <div class="row5"><div class="n" style="background:var(--or)">2</div><b>FOCUS</b><span>Shift toward a phone-first workflow so users do not have to manually enter every detail and need little prior knowledge of the tools.</span></div>
+      <div class="row5"><div class="n" style="background:var(--pk)">3</div><b>PLAN</b><span>Connect image analysis, a computer design view, and a 3D printer.</span></div>
+      <div class="row5"><div class="n" style="background:var(--by)">4</div><b>PROTOTYPE</b><span>Use a CAD model and a simulator to communicate the system.</span></div>
+      <div class="row5"><div class="n">5</div><b>TEST + REFINE</b><span>Compare estimates with measured dimensions; improve the workflow using feedback.</span></div>
+    </div>
+  </section>
+
+  <!-- 7 · Physical model -->
+  <section class="slide" aria-label="Our physical model">
+    <p class="kick">05 · Model / prototype</p><h2>Our physical model: <span>showing the idea</span></h2><div class="rule"></div>
+    <div class="photo" id="photoBox">
+      <img src="assets/model.jpg" alt="Our physical model of the E.L.I.S. robot" onerror="this.remove(); document.getElementById('photoNote').hidden=false">
+      <div class="art" id="photoNote" hidden style="width:100%;height:100%;font-size:.8em"><div><svg viewBox="0 0 160 90" fill="none" stroke="#40E0D0" stroke-width="3" stroke-linecap="round"><rect x="40" y="35" width="80" height="24" rx="6"/><rect x="60" y="22" width="30" height="13" rx="3"/><circle cx="52" cy="66" r="10"/><circle cx="108" cy="66" r="10"/><circle cx="75" cy="28" r="3"/></svg><b>Add a photo of the team's model</b>Save it as <code>assets/model.jpg</code> and upload it to GitHub next to the other files.</div></div>
+    </div>
+  </section>
+
+  <!-- 8 · End to end -->
+  <section class="slide" aria-label="How E.L.I.S. works end to end">
+    <p class="kick">06 · Design</p><h2>How E.L.I.S. works: <span>end-to-end</span></h2>
+    <p class="sub">The iPhone is the starting point; the computer and printer complete the manufacturing loop.</p>
+    <div class="flow" role="list">
+      <div class="step" role="listitem"><div class="dot">1</div><b>CAPTURE</b><small>iPhone camera photo(s)</small></div>
+      <div class="step" role="listitem"><div class="dot">2</div><b>ANALYZE</b><small>AI-assisted damage review</small></div>
+      <div class="step" role="listitem"><div class="dot">3</div><b>IDENTIFY</b><small>Damaged feature or missing part</small></div>
+      <div class="step" role="listitem"><div class="dot">4</div><b>ESTIMATE</b><small>Dimensions + uncertainty</small></div>
+      <div class="step" role="listitem"><div class="dot">5</div><b>DESIGN</b><small>Editable CAD template</small></div>
+      <div class="step h" role="listitem"><div class="dot">6</div><b>REVIEW</b><small>Human approval and safety check</small></div>
+      <div class="step" role="listitem"><div class="dot">7</div><b>PRINT</b><small>Export file to the printer</small></div>
+      <div class="step h" role="listitem"><div class="dot">8</div><b>VERIFY</b><small>Measure fit and dimensions</small></div>
+    </div>
+    <div class="grid g2" style="flex:1">
+      <div class="card tq"><h3>Phone view</h3><p>Photo upload · analysis summary · material suggestion · progress</p></div>
+      <div class="card or"><h3>Computer / printer view</h3><p>Design preview · review status · export · print and inspection</p></div>
+    </div>
+    <p class="warn">Orange steps are where a person decides. Nothing is printed until someone approves it.</p>
+  </section>
+
+  <!-- 9 · Three views -->
+  <section class="slide" aria-label="The system has three connected views">
+    <p class="kick">07 · System details</p><h2>The system has <span>three connected views</span></h2>
+    <p class="sub" style="margin-bottom:.9em">Each part has a clear job, so the process is understandable and easier to test.</p>
+    <div class="grid g3">
+      <div class="card tq"><h3>iPhone view</h3><ul><li>Take or upload a photo</li><li>Add multiple angles</li><li>View analysis results</li><li>See material suggestions</li><li>Track repair status</li></ul></div>
+      <div class="card or"><h3>Analysis + computer</h3><ul><li>Compare image details</li><li>Identify possible damage</li><li>Estimate dimensions with a reference</li><li>Build from editable templates</li><li>Show uncertainty / confidence</li></ul></div>
+      <div class="card pk"><h3>Printer view</h3><ul><li>Export approved STL / 3MF</li><li>Select printer profile</li><li>Preview print setup</li><li>Print a test part</li><li>Inspect fit and dimensions</li></ul></div>
+    </div>
+    <p class="note">The computer view is the <b>bridge</b> between an iPhone scan and a printable design file.</p>
+  </section>
+
+  <!-- 10 · Impact -->
+  <section class="slide" aria-label="Where could E.L.I.S. make a difference">
+    <p class="kick">08 · Impact / feasibility</p><h2>Where could E.L.I.S. <span>make a difference?</span></h2>
+    <p class="sub" style="margin-bottom:.9em">The same workflow could support many settings where access to replacement parts is limited.</p>
+    <div class="grid g3">
+      <div class="card tq"><h3>Disaster response</h3><p>Support local repair teams working with non-critical tools, organizers, brackets, and equipment accessories.</p></div>
+      <div class="card pk"><h3>Remote communities</h3><p>Help schools, workshops, research stations, and rural repair spaces explore local solutions.</p></div>
+      <div class="card by"><h3>Education + makerspaces</h3><p>Teach image analysis, measurement, CAD, material selection, testing, and iterative design in one project.</p></div>
+    </div>
+    <p class="note"><b>Why it could succeed:</b> it combines tools people already understand — a phone camera, a computer, prepared design templates, and a 3D printer — into one guided process.</p>
+  </section>
+
+  <!-- 11 · Thanks -->
+  <section class="slide title-slide" aria-label="Thank you">
+    <img src="assets/elis-logo.svg" alt="">
+    <h1 style="font-size:3.6em"><span>Thank you!</span></h1>
+    <p class="sub">Questions? Try the live prototype at elislogistics.com</p>
+    <div class="chips"><span class="chip" style="color:var(--tq)">Best Project</span><span class="chip" style="color:var(--or)">Fun</span><span class="chip" style="color:var(--pk)">Teamwork</span><span class="chip" style="color:var(--by)">Future engineers</span></div>
+  </section>
+
+  <div class="dots" id="dots" role="tablist" aria-label="Slide picker"></div>
+ </div>
+</div>
+
+<script>
+(function () {
+  const slides = [...document.querySelectorAll('.slide')], stage = document.getElementById('stage'), dots = document.getElementById('dots');
+  let i = 0;
+  slides.forEach((_, k) => { const d = document.createElement('i'); d.setAttribute('role', 'tab'); d.setAttribute('aria-label', 'Slide ' + (k + 1)); d.onclick = () => show(k); dots.append(d); });
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    [...dots.children].forEach((d, k) => { d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i); });
+    document.getElementById('cnt').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('prog').style.width = ((i + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { /* ignore */ }
+  }
+  function fit() {
+    const w = Math.min(innerWidth - 16, (innerHeight - 56) * 16 / 9);
+    stage.style.setProperty('--w', w + 'px'); stage.style.setProperty('--u', (w / 100) + 'px');
+  }
+  addEventListener('resize', fit); fit();
+  const next = () => show(i + 1), prev = () => show(i - 1);
+  document.getElementById('bNext').onclick = document.getElementById('navN').onclick = next;
+  document.getElementById('bPrev').onclick = document.getElementById('navP').onclick = prev;
+  document.getElementById('bFull').onclick = () => { const d = document; if (d.fullscreenElement) d.exitFullscreen(); else (document.documentElement.requestFullscreen || (() => { })).call(document.documentElement); };
+  document.getElementById('bPrint').onclick = () => print();
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') document.getElementById('bFull').click();
+  });
+  let x0 = null;
+  stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); x0 = null; });
+  const h = parseInt(location.hash.slice(1), 10); show(h ? h - 1 : 0);
+  stage.focus();
+})();
+</script>
+</body>
+</html>
