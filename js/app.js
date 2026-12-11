@@ -156,7 +156,12 @@
     } catch (e) { /* ignore */ }
   }
   async function camStart() {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast('This browser or page does not allow camera access. Use Upload instead.', 'bad'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      toast(window.isSecureContext === false
+        ? 'Browsers only allow the live camera on a secure https:// page, and this page is on http:// for now. On a phone or tablet tap "Take photo with camera app" instead; on a laptop use Upload.'
+        : 'This browser does not allow the live camera. Tap "Take photo with camera app" or use Upload.', 'bad', 10000);
+      return;
+    }
     camStop();
     const id = $('#camSel').value, hi = $('#camRes').value === '4k';
     try {
@@ -480,6 +485,8 @@
     $$('#nav button').forEach(b => b.onclick = () => go(b.dataset.view));
     // scan
     $('#camStart').onclick = camStart; $('#camStop').onclick = camStop; $('#camShot').onclick = camShot; $('#demoPhoto').onclick = demoPhoto;
+    $('#fileShot').onchange = e => { handleFiles([...e.target.files], 'scan'); e.target.value = ''; };
+    $('#fileVid').onchange = e => { handleFiles([...e.target.files], 'scan'); e.target.value = ''; };
     $('#fileScan').onchange = e => { handleFiles([...e.target.files], 'scan'); e.target.value = ''; };
     $('#fileGood').onchange = e => { handleFiles([...e.target.files], 'good'); e.target.value = ''; };
     $('#fileBad').onchange = e => { handleFiles([...e.target.files], 'bad'); e.target.value = ''; };
