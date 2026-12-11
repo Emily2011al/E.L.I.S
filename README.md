@@ -27,6 +27,12 @@ index.html          the app
 export.html         code page (view / copy files, download a local ZIP backup)
 build-export.py     regenerates export.html from the source files
 css/elis.css        colour scheme: turquoise, light orange, light pink, butter yellow
+css/gate.css        sign-in screen
+js/auth-core.js     sign-in core: salted, stretched SHA-256 (no plain passwords anywhere)
+js/users.js         the sign-in hashes (generated; edited through the Admin page)
+js/config.js        sign-in screen wording (edited through the Admin page)
+js/admin.js         Admin module (Emily only); add panels with ELIS_ADMIN.register(...)
+js/gate.js          sign-in screen behaviour
 js/util.js          helpers, minimal ZIP writer
 js/models.js        parametric models, materials, estimators, STL / 3MF exporters
 js/viewer.js        3D viewer (canvas, no libraries)
@@ -36,6 +42,13 @@ assets/elis-logo.svg
 ```
 
 After changing any file, run `python build-export.py` so `export.html` shows the latest code.
+
+## Sign-in and Admin
+
+The first screen asks who you are (Emily, Luke, Isabella or Shamile) and checks the password. Only Emily sees
+the **Admin** page: set or reset passwords, add or remove people, edit the sign-in words, see sign-in activity,
+and download the changed files to publish. **This is a friendly front door, not real security**: the site is
+public static files. Real security needs a server (next phase).
 
 ## Source control
 

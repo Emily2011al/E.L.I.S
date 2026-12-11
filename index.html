@@ -5,9 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E.L.I.S. — Enhanced Logistics Intelligence System</title>
 <link rel="icon" href="assets/elis-logo.svg" type="image/svg+xml">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06131a">
 <link rel="stylesheet" href="css/elis.css">
+<link rel="stylesheet" href="css/gate.css">
+<script>try { if (sessionStorage.getItem('elis.user')) document.documentElement.classList.add('authed'); } catch (e) { /* sign-in screen will show */ }</script>
 </head>
 <body>
+
+<noscript><p style="padding:1rem;color:#fff;background:#06131a">E.L.I.S. needs JavaScript. Please turn it on in your browser.</p></noscript>
+
+<!-- ============ SIGN-IN SCREEN ============ -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="gate-card">
+    <img class="gate-logo" src="assets/elis-logo.svg" alt="E.L.I.S. logo">
+    <div class="gate-word">E.L.I.S</div>
+    <p class="gate-sub">Enhanced Logistics Intelligence System</p>
+    <div class="gate-cheer" id="cheer">🏆 Best Project</div>
+
+    <div class="gate-pick">
+      <h2 id="gateTitle">Hey there! Which genius are you?</h2>
+      <p class="ask">Are you Emily, Luke, Isabella or Shamile? Tap your name, then log in.</p>
+      <div class="who" role="radiogroup" aria-label="Choose your name"></div>
+      <form id="gateForm" hidden autocomplete="on">
+        <p id="gHi" class="ask" style="text-align:center"></p>
+        <label>Name <input type="text" id="gName" name="username" autocomplete="username" autocapitalize="words" spellcheck="false"></label>
+        <label>Password
+          <span class="pw"><input type="password" id="gPass" name="password" autocomplete="current-password" required><button type="button" class="btn ghost sm" id="gShow" aria-pressed="false">Show</button></span>
+        </label>
+        <button class="btn gate-go" type="submit">Log in 🚀</button>
+        <p id="gErr" role="alert" aria-live="assertive"></p>
+      </form>
+    </div>
+
+    <div id="gWelcome" aria-live="polite">
+      <h2 id="gWho">Welcome! 🎉</h2>
+      <p class="ask">You are part of the <b>Best Project</b>. Let's build something awesome!</p>
+      <button class="btn gate-go" type="button" id="gEnter">Enter E.L.I.S. →</button>
+    </div>
+    <p class="gate-foot">Made with ❤ by a team of future engineers</p>
+  </div>
+</div>
 
 <header class="top">
   <a class="brand" href="#" onclick="return false">
@@ -15,9 +56,11 @@
     <div><b class="word">E.L.I.S</b><span>Enhanced Logistics Intelligence System</span></div>
   </a>
   <div class="spacer"></div>
+  <span class="tag real who-chip" id="whoami" hidden></span>
   <span class="tag demo" title="Camera, measuring, 3D model, estimates, STL/3MF export and the approval record are real. AI identification, missing-part detection, printer connection and print monitoring are simulated.">Local prototype</span>
   <button class="btn ghost sm" id="btnNotify">Enable notifications</button>
   <a class="btn ghost sm" href="export.html">Code (local copy)</a>
+  <button class="btn ghost sm" id="btnLogout">Log out</button>
 </header>
 
 <div class="app">
@@ -32,6 +75,7 @@
   <hr>
   <button data-view="history"><span class="n">⟲</span>History</button>
   <button data-view="review"><span class="n">★</span>Review &amp; ideas</button>
+  <button data-view="admin" id="navAdmin" hidden><span class="n">🛠</span>Admin</button>
 </nav>
 
 <main>
@@ -328,6 +372,13 @@
   </ol></div>
 </section>
 
+<!-- ============ ADMIN (Emily only) ============ -->
+<section class="view" id="view-admin">
+  <h1>Admin <em>(Emily only)</em></h1>
+  <p class="lead">Manage passwords and the sign-in screen. More admin tools can be added here later.</p>
+  <div id="adminBody"></div>
+</section>
+
 </main>
 </div>
 
@@ -336,5 +387,10 @@
 <script src="js/viewer.js"></script>
 <script src="js/ai-adapter.js"></script>
 <script src="js/app.js"></script>
+<script src="js/auth-core.js"></script>
+<script src="js/users.js"></script>
+<script src="js/config.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/gate.js"></script>
 </body>
 </html>

@@ -4,7 +4,8 @@ Run:  python build-export.py"""
 import json, pathlib
 
 root = pathlib.Path(__file__).parent
-files = ['index.html', 'css/elis.css', 'js/util.js', 'js/models.js', 'js/viewer.js', 'js/ai-adapter.js', 'js/app.js',
+files = ['index.html', 'css/elis.css', 'css/gate.css', 'js/util.js', 'js/models.js', 'js/viewer.js', 'js/ai-adapter.js', 'js/app.js',
+         'js/auth-core.js', 'js/users.js', 'js/config.js', 'js/admin.js', 'js/gate.js',
          'assets/elis-logo.svg', 'README.md', '.gitignore', 'build-export.py']
 data = [{'name': f, 'text': (root / f).read_text(encoding='utf-8')} for f in files]
 blob = json.dumps(data).replace('</', '<\\/')
@@ -12,7 +13,8 @@ blob = json.dumps(data).replace('</', '<\\/')
 page = r'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E.L.I.S. — Code (local copy)</title>
-<link rel="icon" href="assets/elis-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="css/elis.css">
+<meta name="robots" content="noindex, nofollow"><link rel="icon" href="assets/elis-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="css/elis.css">
+<script>try { if (!sessionStorage.getItem('elis.user')) location.replace('index.html'); } catch (e) { location.replace('index.html'); }</script>
 <style>main{max-width:1000px;margin:0 auto;padding:1.4rem 1.2rem 3rem;position:relative;z-index:1}.app{display:block}
 .fcard summary{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;cursor:pointer}.fcard pre{max-height:420px}</style></head>
 <body>
